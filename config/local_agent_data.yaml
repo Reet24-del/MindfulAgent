@@ -1,0 +1,68 @@
+name: local_agent_data
+version: 0.1.0
+dsl_version: 3
+backend: file
+test_queries:
+  - SELECT * FROM local_agent_data.mood_logs LIMIT 1
+  - SELECT * FROM local_agent_data.coping_strategies LIMIT 1
+  - SELECT * FROM local_agent_data.gratitude_journal LIMIT 1
+tables:
+  - name: mood_logs
+    description: Daily mood check-in records with mood scores, stress levels, sleep hours, energy, activities, and personal notes
+    format: jsonl
+    source:
+      location: "file:///c:/Users/user/OneDrive/Desktop/coral/personal_data/"
+      glob: "mood_logs.jsonl"
+    columns:
+      - name: id
+        type: Utf8
+      - name: mood_score
+        type: Int64
+      - name: stress_level
+        type: Int64
+      - name: sleep_hours
+        type: Float64
+      - name: energy_level
+        type: Int64
+      - name: activities
+        type: Utf8
+      - name: notes
+        type: Utf8
+      - name: timestamp
+        type: Utf8
+  - name: coping_strategies
+    description: Library of personalized coping techniques for various emotional triggers
+    format: jsonl
+    source:
+      location: "file:///c:/Users/user/OneDrive/Desktop/coral/personal_data/"
+      glob: "coping_strategies.jsonl"
+    columns:
+      - name: id
+        type: Utf8
+      - name: trigger_category
+        type: Utf8
+      - name: technique_name
+        type: Utf8
+      - name: steps
+        type: Utf8
+      - name: duration_minutes
+        type: Int64
+      - name: difficulty
+        type: Utf8
+  - name: gratitude_journal
+    description: Gratitude reflections recording positive moments and reasons for thankfulness
+    format: jsonl
+    source:
+      location: "file:///c:/Users/user/OneDrive/Desktop/coral/personal_data/"
+      glob: "gratitude_journal.jsonl"
+    columns:
+      - name: id
+        type: Utf8
+      - name: what_happened
+        type: Utf8
+      - name: why_grateful
+        type: Utf8
+      - name: mood_at_time
+        type: Int64
+      - name: timestamp
+        type: Utf8
